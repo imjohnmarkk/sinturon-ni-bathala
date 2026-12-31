@@ -35,6 +35,7 @@ export const CAPTIONS: readonly Caption[] = [
   { at: 12000, until: 13200, text: 'Production environment detected.', tone: 'fiction' },
   { at: 13400, until: 14600, text: 'Rollback unavailable.', tone: 'fiction' },
   { at: 14800, until: 16000, text: 'Error 500: Reality overloaded.', tone: 'fiction' },
+  { at: 16200, until: 18800, text: 'Lola: Upo ka muna. Media Noche muna bago ang rebolusyon.', tone: 'speech' },
 ]
 
 export function captionAt(elapsedMs: number): Caption | null {

@@ -133,12 +133,19 @@ mute.addEventListener('click', () => { armAudio(); app.toggleMute() })
 motion.addEventListener('click', () => app.toggleReducedMotion())
 replay.addEventListener('click', () => { picture?.reset(); audio.reset(); app.replay() })
 skip.addEventListener('click', () => app.skip())
+const storeLines = [
+  'Sari-sari: Utang muna. Divine power, cash only.',
+  "Sari-sari: Tingi muna, bayad mamaya. 'Yung sindi mo, nakalista na.",
+  'Sari-sari: Yelo? Ubos na. Load? Meron. Chismis? Libre.',
+]
+let storeClicks = 0
 sceneHost.addEventListener('click', (event) => {
   if (app.machine.current() !== 'IDLE') return
   const rect = sceneHost.getBoundingClientRect()
   if ((event.clientX - rect.left) / rect.width > 0.62) {
     gossip.hidden = false
-    gossip.textContent = 'Sari-sari: Utang muna. Divine power, cash only.'
+    gossip.textContent = storeLines[storeClicks % storeLines.length]
+    storeClicks += 1
   }
 })
 share.addEventListener('click', async () => {

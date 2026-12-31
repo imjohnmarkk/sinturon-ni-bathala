@@ -32,10 +32,11 @@ Unit tests before the Playwright install: `npm test`, 3 files, 12 passed. `npm r
 
 ## Do this next
 
-1. Cool the finale. The burst at 20–24s in `src/config/show.ts` (`at: 20500`, `21800`, `23200`) is still too bright on the live site. Lower `count`, `size`, and `speed` again, and keep the shader alpha in `src/effects/ParticlePool.ts` from washing the year out. Re-screenshot the public page after deploy, during `COSMIC_FINALE` with `#finale` not hidden.
-2. Fix share. On the live page `navigator.share` was undefined and `navigator.clipboard.writeText` failed. The button then said `Share cancelled.`, which is false. `src/ui/share.ts` and the status line in `src/main.ts` must report success only after share or copy actually succeeds. If both fail, show the URL and do not claim a copy. Retest with a real click on the deployed page.
-3. Commit the `@playwright/test` dependency if `package.json` and `package-lock.json` are still dirty, then push. Pages deploys from `main`.
-4. Update `docs/QA_REPORT.md` after the glow and share fixes, with PASS, FAIL, or NOT VERIFIED and the evidence.
+The glow cap and the honest share message are on `main` at `24fa060` and were checked on the live site. Do not redo them.
+
+1. If a culture note lands in `docs/culture-guide.md`, fold two or three of its lines into the captions in `src/config/show.ts`. Do not add copyrighted jokes.
+2. Share still cannot complete in a browser with no Web Share API and a blocked clipboard. The page now says it failed and prints the URL. A later pass can add a selectable link only. Do not claim a copy that did not happen.
+3. Optional: run the 26-second show in Playwright. The smoke test does not cover it.
 
 ## Do not redo
 
