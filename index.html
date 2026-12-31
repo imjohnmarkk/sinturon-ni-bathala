@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sinturon ni Bathala</title>
+    <meta name="description" content="Isang sindi. Buong barangay, damay. A fictional Filipino New Year fireworks experience." />
+    <meta property="og:title" content="Sinturon ni Bathala" />
+    <meta property="og:description" content="Isang sindi. Buong barangay, damay." />
+    <meta property="og:image" content="./assets/environments/barangay.jpg" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="scene"></div>
+    <p id="gossip" class="gossip" hidden></p>
+    <p id="caption" class="caption" hidden></p>
+    <div id="finale" class="finale" hidden>
+      <p>HAPPY NEW YEAR 2027</p>
+    </div>
+    <main class="hud">
+      <header class="top">
+        <h1>SINTURON NI BATHALA</h1>
+        <p class="tagline">Isang sindi. Buong barangay, damay.</p>
+        <p id="status" class="status" role="status" aria-live="polite">Hold the control.</p>
+      </header>
+      <section class="charge" aria-label="Ignition">
+        <button id="ignite" class="ignite" type="button" aria-describedby="level">Hold to ignite</button>
+        <div id="meter" class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Power 0%, dormant">
+          <span id="fill"></span>
+        </div>
+        <p id="level" class="level">Power 0%, dormant</p>
+      </section>
+    </main>
+    <div class="tools">
+      <button id="mute" type="button" aria-pressed="false">Sound on</button>
+      <button id="motion" type="button" aria-pressed="false">Motion on</button>
+      <button id="skip" type="button" hidden>Skip</button>
+    </div>
+    <section id="results" class="results" hidden aria-labelledby="report-title">
+      <h2 id="report-title">BARANGAY INCIDENT REPORT</h2>
+      <p id="case" class="case">Case No. 2027-0001</p>
+      <ul>
+        <li>Kapitbahay: Gising lahat.</li>
+        <li>Barangay Wi-Fi: Disconnected.</li>
+        <li>Marites Network: 100% operational.</li>
+        <li>Production Server: RIP.</li>
+        <li>Universe: Restart required.</li>
+        <li>Claude Pro: Manifesting.</li>
+      </ul>
+      <p id="achievement" class="achievement">Bathala Certified</p>
+      <p id="power" class="fiction">Divine power — fictional entertainment</p>
+      <label>Display name, optional <input id="name" maxlength="24" autocomplete="nickname" /></label>
+      <p class="footer">Zero actual injuries. 100% digital kalokohan.</p>
+      <div class="actions">
+        <button id="replay" class="replay" type="button">Replay</button>
+        <button id="share" type="button">Share</button>
+        <button id="card" type="button">Download card</button>
+      </div>
+      <p id="share-status" role="status"></p>
+    </section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
