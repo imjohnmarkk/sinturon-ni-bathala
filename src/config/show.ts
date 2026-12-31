@@ -79,11 +79,11 @@ export const CUES: readonly Cue[] = [
   { at: 12400, kind: 'spiral', x: 0, y: 0.88, z: 0.2, count: 130, speed: 1.8, life: 2, size: 14, color: violet, gravity: 0.08 },
   { at: 13800, kind: 'heart', x: 0.05, y: 0.8, z: 0.3, count: 100, speed: 0.9, life: 2.2, size: 14, color: 0xff6b8a, gravity: 0.15 },
   { at: 16200, kind: 'willow', x: -0.4, y: 1.05, z: 0.1, count: 120, speed: 1.5, life: 2.2, size: 16, color: blue, gravity: 0.55 },
-  { at: 17600, kind: 'nebula', x: 0, y: 0.7, z: 0, count: 90, speed: 0.45, life: 2.8, size: 28, color: violet, gravity: 0.02 },
-  { at: 20500, kind: 'chrysanthemum', x: 0, y: 0.35, z: 0.2, count: 180, speed: 2.8, life: 2, size: 18, color: gold, gravity: 0.12 },
-  { at: 21800, kind: 'ring', x: 0, y: 0.25, z: 0.3, count: 120, speed: 1.8, life: 1.8, size: 16, color: white, gravity: 0.04 },
-  { at: 23200, kind: 'multi', x: 0, y: 0.4, z: 0.15, count: 200, speed: 3, life: 1.8, size: 18, color: gold, gravity: 0.18 },
-  { at: 24600, kind: 'nebula', x: 0, y: 0.15, z: 0, count: 40, speed: 0.2, life: 2.4, size: 22, color: 0x9eb6ff, gravity: 0 },
+  { at: 17600, kind: 'nebula', x: 0, y: 0.7, z: 0, count: 36, speed: 0.3, life: 2.2, size: 10, color: violet, gravity: 0.02 },
+  { at: 20500, kind: 'chrysanthemum', x: 0, y: 0.35, z: 0.2, count: 64, speed: 1.1, life: 1.6, size: 9, color: gold, gravity: 0.12 },
+  { at: 21800, kind: 'ring', x: 0, y: 0.25, z: 0.3, count: 40, speed: 0.8, life: 1.4, size: 7, color: white, gravity: 0.04 },
+  { at: 23200, kind: 'multi', x: 0, y: 0.4, z: 0.15, count: 56, speed: 1.0, life: 1.4, size: 8, color: gold, gravity: 0.18 },
+  { at: 24600, kind: 'nebula', x: 0, y: 0.15, z: 0, count: 16, speed: 0.15, life: 1.8, size: 8, color: 0x9eb6ff, gravity: 0 },
 ]
 
 export const ACHIEVEMENTS = [

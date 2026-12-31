@@ -26,12 +26,14 @@ const nameInput = document.querySelector<HTMLInputElement>('#name')
 const share = document.querySelector<HTMLButtonElement>('#share')
 const card = document.querySelector<HTMLButtonElement>('#card')
 const shareStatus = document.querySelector<HTMLElement>('#share-status')
+const siteUrl = document.querySelector<HTMLElement>('#site-url')
 const gossip = document.querySelector<HTMLElement>('#gossip')
 
-if (!sceneHost || !status || !ignite || !meter || !fill || !level || !mute || !motion || !results || !replay || !caption || !finale || !skip || !caseNo || !achievement || !power || !nameInput || !share || !card || !shareStatus || !gossip) {
+if (!sceneHost || !status || !ignite || !meter || !fill || !level || !mute || !motion || !results || !replay || !caption || !finale || !skip || !caseNo || !achievement || !power || !nameInput || !share || !card || !shareStatus || !siteUrl || !gossip) {
   throw new Error('missing required controls')
 }
 
+siteUrl.textContent = location.href
 const audio = new AudioEngine()
 let report = { caseNo: '2027-0001', achievement: 'Bathala Certified', power: 128, name: '' }
 
@@ -142,7 +144,10 @@ sceneHost.addEventListener('click', (event) => {
 share.addEventListener('click', async () => {
   const url = location.href
   const result = await shareOrCopy(url, 'Isang sindi. Buong barangay, damay.')
-  shareStatus.textContent = result === 'shared' ? 'Shared.' : result === 'copied' ? 'Link copied.' : 'Share cancelled.'
+  if (result.kind === 'shared') shareStatus.textContent = 'Shared.'
+  else if (result.kind === 'copied') shareStatus.textContent = 'Link copied.'
+  else if (result.kind === 'cancelled') shareStatus.textContent = 'Share cancelled.'
+  else shareStatus.textContent = `Could not share or copy. The link is: ${result.url}`
 })
 card.addEventListener('click', () => {
   downloadCard({

@@ -1,17 +1,23 @@
-export async function shareOrCopy(url: string, text: string): Promise<'shared' | 'copied' | 'failed'> {
+export type ShareResult =
+  | { kind: 'shared' }
+  | { kind: 'copied' }
+  | { kind: 'cancelled' }
+  | { kind: 'failed'; url: string }
+
+export async function shareOrCopy(url: string, text: string): Promise<ShareResult> {
   if (typeof navigator.share === 'function') {
     try {
       await navigator.share({ title: 'Sinturon ni Bathala', text, url })
-      return 'shared'
+      return { kind: 'shared' }
     } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') return 'failed'
+      if ((error as { name?: string })?.name === 'AbortError') return { kind: 'cancelled' }
     }
   }
   try {
     await navigator.clipboard.writeText(url)
-    return 'copied'
+    return { kind: 'copied' }
   } catch {
-    return 'failed'
+    return { kind: 'failed', url }
   }
 }
 

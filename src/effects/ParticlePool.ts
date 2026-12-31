@@ -30,7 +30,7 @@ void main() {
   vColor = aColor;
   vAlpha = aAlpha;
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
-  gl_PointSize = aSize * (280.0 / max(0.2, -mv.z));
+  gl_PointSize = clamp(aSize * (90.0 / max(0.8, -mv.z)), 1.0, 28.0);
   gl_Position = projectionMatrix * mv;
 }
 `
@@ -43,7 +43,7 @@ void main() {
   float r = length(d);
   if (r > 0.5) discard;
   float glow = smoothstep(0.5, 0.05, r);
-  gl_FragColor = vec4(vColor, glow * vAlpha * 0.62);
+  gl_FragColor = vec4(vColor, glow * vAlpha * 0.42);
 }
 `
 

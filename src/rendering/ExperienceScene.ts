@@ -120,7 +120,9 @@ export class ExperienceScene {
     this.camera.lookAt(0, 0.05 + ease * 0.4, 0)
     ;(this.barangay.material as MeshBasicMaterial).opacity = 1 - ease
     ;(this.barangay.material as MeshBasicMaterial).transparent = true
-    ;(this.cosmos.material as MeshBasicMaterial).opacity = ease
+    const sky = this.cosmos.material as MeshBasicMaterial
+    sky.opacity = ease
+    sky.color.set(frame.state === 'COSMIC_FINALE' ? '#5c5868' : '#ffffff')
     this.artifact.visible = ease < 0.85
     this.body.emissiveIntensity = 0.12 + flare * 1.1
     this.gold.emissiveIntensity = 0.28 + flare * 0.8
