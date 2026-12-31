@@ -19,4 +19,4 @@ npm run dev
 
 GitHub Actions workflow: `.github/workflows/pages.yml`. The public URL is written here only after it has been opened.
 
-Deployment URL: pending verification.
+Deployment URL: https://imjohnmarkk.github.io/sinturon-ni-bathala/

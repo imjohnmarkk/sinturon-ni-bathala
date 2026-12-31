@@ -13,4 +13,4 @@ Checked 31 Dec 2026.
 | Unit tests | PASS | 12 passed. |
 | Production build | PASS | `npm run build`. |
 | Playwright | NOT VERIFIED | Spec exists. Package not installed. |
-| Public URL | pending | Filled after the live page is opened. |
+| Public URL | PASS | Opened https://imjohnmarkk.github.io/sinturon-ni-bathala/ — HTTP 200, title present, hold control visible, no console errors. Actions run 52963080182 succeeded. |
