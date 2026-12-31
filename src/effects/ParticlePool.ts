@@ -30,7 +30,7 @@ void main() {
   vColor = aColor;
   vAlpha = aAlpha;
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
-  gl_PointSize = clamp(aSize * (90.0 / max(0.8, -mv.z)), 1.0, 28.0);
+  gl_PointSize = clamp(18.0 + aSize * 1.4, 16.0, 72.0);
   gl_Position = projectionMatrix * mv;
 }
 `
@@ -43,7 +43,8 @@ void main() {
   float r = length(d);
   if (r > 0.5) discard;
   float glow = smoothstep(0.5, 0.05, r);
-  gl_FragColor = vec4(vColor, glow * vAlpha * 0.42);
+  float core = smoothstep(0.22, 0.0, r);
+  gl_FragColor = vec4(mix(vColor, vec3(1.0), core), (glow * 0.75 + core) * vAlpha);
 }
 `
 
@@ -81,6 +82,7 @@ export class ParticlePool {
       fragmentShader: FRAG,
       transparent: true,
       depthWrite: false,
+      depthTest: false,
       blending: AdditiveBlending,
       toneMapped: false,
     })

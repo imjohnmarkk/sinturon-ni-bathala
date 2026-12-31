@@ -47,6 +47,7 @@ export class ExperienceScene {
   private readonly show = new ShowDirector()
   private readonly loader = new TextureLoader()
   private ember = 0
+  flash = 0
   private disposed = false
 
   constructor(host: HTMLElement) {
@@ -93,6 +94,9 @@ export class ExperienceScene {
     this.scene.add(this.glow)
 
     this.pool = new ParticlePool(host.clientWidth < 800 ? 2000 : 6000)
+    this.pool.points.renderOrder = 20
+    this.barangay.renderOrder = 1
+    this.cosmos.renderOrder = 0
     this.scene.add(this.pool.points)
     this.fit(host)
   }
@@ -140,7 +144,10 @@ export class ExperienceScene {
         )
       }
     }
-    if (show) this.show.tick(frame.elapsed, this.pool, frame.reduced, frame.seed)
+    const spawned = show ? this.show.tick(frame.elapsed, this.pool, frame.reduced, frame.seed) : 0
+    if (spawned > 30) this.flash = 1
+    this.flash = Math.max(0, this.flash - frame.dt * 1.4)
+    this.glow.intensity = 1.4 + this.flash * 22
     this.pool.step(frame.dt)
     this.renderer.render(this.scene, this.camera)
   }

@@ -151,10 +151,9 @@ sceneHost.addEventListener('click', (event) => {
 share.addEventListener('click', async () => {
   const url = location.href
   const result = await shareOrCopy(url, 'Isang sindi. Buong barangay, damay.')
-  if (result.kind === 'shared') shareStatus.textContent = 'Shared.'
-  else if (result.kind === 'copied') shareStatus.textContent = 'Link copied.'
-  else if (result.kind === 'cancelled') shareStatus.textContent = 'Share cancelled.'
-  else shareStatus.textContent = `Could not share or copy. The link is: ${result.url}`
+  if (result === 'shared') shareStatus.textContent = 'Shared.'
+  else if (result === 'copied') shareStatus.textContent = 'Link copied.'
+  else shareStatus.textContent = `Hindi na-share. Ito ang link: ${url}`
 })
 card.addEventListener('click', () => {
   downloadCard({
@@ -180,6 +179,8 @@ function frame(now: number) {
     seed: app.seed,
     holding: app.charge.holding,
   })
+  const flash = document.querySelector<HTMLElement>('#flash')
+  if (flash) flash.style.opacity = String(picture?.flash ?? 0)
   requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)

@@ -203,31 +203,42 @@ body[data-show="1"] .charge {
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9);
 }
 
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 38%, rgba(255, 236, 180, 0.9), rgba(255, 90, 30, 0.18) 36%, transparent 62%);
+  opacity: 0;
+}
+
 .results {
   position: fixed;
   left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: min(100% - 32px, 34rem);
-  max-height: calc(100dvh - 32px);
+  bottom: calc(16px + var(--safe-bottom));
+  transform: translateX(-50%);
+  width: min(100% - 24px, 28rem);
+  max-height: min(62dvh, 28rem);
   overflow: auto;
   margin: 0;
-  padding: 1.2rem 1.3rem;
+  padding: 1rem 1.1rem 0.9rem;
   border: 1px solid var(--line);
-  background: rgba(11, 16, 38, 0.92);
+  border-radius: 18px;
+  background: rgba(8, 10, 22, 0.86);
   text-align: center;
   z-index: 6;
 }
 
 .results[hidden] { display: none; }
 
-.results h2 { margin: 0; font-size: 1.35rem; letter-spacing: 0.04em; }
+.results .stamp { margin: 0; color: var(--gold); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.results h2 { margin: 0.25rem 0 0.2rem; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1; }
 .results .case { color: var(--gold); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .results ul { margin: 0.6rem 0; padding: 0; list-style: none; text-align: left; }
 .results li { padding: 0.2rem 0; border-bottom: 1px solid rgba(226, 193, 107, 0.18); }
 .results label { display: grid; gap: 0.3rem; margin: 0.6rem 0; font-size: 0.9rem; }
 .results input {
-  min-height: 44px;
+  min-height: 36px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: transparent;
